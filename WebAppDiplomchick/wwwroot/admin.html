@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html">Оборудование</a>
+            <a href="/calendar.html">Календарь</a>
+            <a href="/maintenance.html">Обслуживание</a>
+            <a href="/spareparts.html">Запчасти</a>
+            <a href="/eventlogs.html" class="admin-link">Журнал</a>
+            <a href="/admin.html" class="active-link admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <h2>Панель администратора</h2>
+
+    <div class="panel">
+        <h3>Управление ролями</h3>
+        <button onclick="loadUsers()">Обновить список</button>
+        <div id="message"></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Логин</th>
+                <th>Текущая роль</th>
+                <th>Новая роль</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="usersTable"></tbody>
+    </table>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Календарь обслуживания</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html">Оборудование</a>
+            <a href="/calendar.html" class="active-link">Календарь</a>
+            <a href="/maintenance.html">Обслуживание</a>
+            <a href="/spareparts.html">Запчасти</a>
+            <a href="/eventlogs.html" class="admin-link">Журнал</a>
+            <a href="/admin.html" class="admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <h2>Календарь обслуживания</h2>
+    <div class="panel">
+        <button onclick="prevPeriod()">Назад</button>
+        <button onclick="nextPeriod()">Вперед</button>
+        <button onclick="setView('month')">Месяц</button>
+        <button onclick="setView('week')">Неделя</button>
+        <span id="calendarTitle"></span>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+
+    <script src="/js/common.js"></script>
+    <script src="js/calendar.js"></script>
+
+</body>
+</html>

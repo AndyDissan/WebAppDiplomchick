@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Склад запчастей</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html">Оборудование</a>
+            <a href="/calendar.html">Календарь</a>
+            <a href="/maintenance.html">Обслуживание</a>
+            <a href="/spareparts.html" class="active-link">Запчасти</a>
+            <a href="/eventlogs.html" class="admin-link">Журнал</a>
+            <a href="/admin.html" class="admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <h2>Склад запчастей</h2>
+
+    <div class="panel">
+        <h3>Добавить запчасть</h3>
+        <input id="name" placeholder="Название запчасти" />
+        <input id="partNumber" placeholder="Номер детали" />
+        <input id="quantity" type="number" placeholder="Количество на складе" />
+        <input id="minimum" type="number" placeholder="Минимальный остаток" />
+        <select id="equipment"></select>
+        <button onclick="createPart()">Создать</button>
+    </div>
+
+    <div class="panel">
+        <h3>Фильтры</h3>
+        <input id="search" placeholder="Поиск по названию или номеру" />
+        <button onclick="loadParts()">Поиск</button>
+        <button onclick="loadLowStock()">Только низкий остаток</button>
+    </div>
+
+    <div id="message"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Номер детали</th>
+                <th>Оборудование</th>
+                <th>Количество</th>
+                <th>Минимум</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody id="table"></tbody>
+    </table>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/spareparts.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WebAppDiplomchick.Tests/WebAppDiplomchick.Tests.csproj" />
+  <Project Path="WebAppDiplomchick/WebAppDiplomchick.csproj" />
+</Solution>

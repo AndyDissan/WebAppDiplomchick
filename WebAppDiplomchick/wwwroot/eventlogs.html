@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Журнал событий</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html">Оборудование</a>
+            <a href="/calendar.html">Календарь</a>
+            <a href="/maintenance.html">Обслуживание</a>
+            <a href="/spareparts.html">Запчасти</a>
+            <a href="/eventlogs.html" class="active-link admin-link">Журнал</a>
+            <a href="/admin.html" class="admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <h2>Журнал событий (Админ)</h2>
+
+    <div class="panel">
+        <input id="action" placeholder="Действие (Create/Login/Complete)" />
+        <input id="entityType" placeholder="Сущность (Equipment/Maintenance/User)" />
+        <input id="userLogin" placeholder="Логин пользователя" />
+        <input id="from" type="date" />
+        <input id="to" type="date" />
+        <input id="take" type="number" min="1" max="1000" value="100" />
+        <button onclick="loadLogs()">Применить фильтры</button>
+        <button onclick="exportPdf()">Экспорт PDF</button>
+    </div>
+
+    <div id="message"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Дата (UTC)</th>
+                <th>Пользователь</th>
+                <th>Действие</th>
+                <th>Сущность</th>
+                <th>ID сущности</th>
+                <th>Детали</th>
+            </tr>
+        </thead>
+        <tbody id="table"></tbody>
+    </table>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/eventlogs.js"></script>
+</body>
+</html>

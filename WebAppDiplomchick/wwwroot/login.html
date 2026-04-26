@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="login-wrap">
+        <div class="login-card">
+            <h2>Система обслуживания медоборудования</h2>
+            <p class="muted-text">Войдите для продолжения</p>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+
+            <div id="loginPanel" class="auth-panel open">
+                <input id="login" placeholder="Логин" />
+                <input id="password" placeholder="Пароль" type="password" />
+                <button onclick="login()">Войти</button>
+                <button class="register-trigger" onclick="toggleRegisterPanel(true)">Регистрация</button>
+            </div>
+
+            <div id="registerPanel" class="auth-panel register-panel">
+                <input id="regLogin" placeholder="Новый логин" />
+                <input id="regFullName" placeholder="ФИО" />
+                <input id="regEmail" placeholder="Email" type="email" />
+                <input id="regPassword" placeholder="Пароль" type="password" />
+                <input id="regConfirmPassword" placeholder="Подтверждение пароля" type="password" />
+                <button onclick="register()">Создать аккаунт</button>
+                <button class="register-trigger" onclick="toggleRegisterPanel(false)">Назад ко входу</button>
+            </div>
+
+            <p class="muted-text">Демо-доступ: admin / admin123</p>
+            <div id="loginMessage"></div>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

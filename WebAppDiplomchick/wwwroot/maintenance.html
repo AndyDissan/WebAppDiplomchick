@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Обслуживание</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html">Оборудование</a>
+            <a href="/calendar.html">Календарь</a>
+            <a href="/maintenance.html" class="active-link">Обслуживание</a>
+            <a href="/spareparts.html">Запчасти</a>
+            <a href="/eventlogs.html" class="admin-link">Журнал</a>
+            <a href="/admin.html" class="admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <h2>Управление обслуживанием</h2>
+
+    <div class="panel">
+        <h3>Запланировать ТО</h3>
+        <select id="equipment"></select>
+        <input id="scheduledDate" type="datetime-local" />
+        <button onclick="createMaintenance()">Создать</button>
+    </div>
+
+    <div class="panel">
+        <h3>Фильтры</h3>
+        <select id="filterStatus">
+            <option value="">Все статусы</option>
+            <option value="Planned">Запланировано</option>
+            <option value="Overdue">Просрочено</option>
+            <option value="Completed">Завершено</option>
+        </select>
+        <input id="filterFrom" type="date" />
+        <input id="filterTo" type="date" />
+        <button onclick="loadMaintenances()">Применить</button>
+        <button onclick="loadPlanned()">План на 30 дней</button>
+        <button onclick="loadOverdue()">Просроченные</button>
+    </div>
+
+    <div class="panel">
+        <h3>Уведомления</h3>
+        <button onclick="loadNotifications()">Обновить уведомления</button>
+        <div id="notifications"></div>
+    </div>
+
+    <div id="message"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Оборудование</th>
+                <th>Серийный номер</th>
+                <th>Дата ТО</th>
+                <th>Завершено</th>
+                <th>Статус</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody id="maintenanceTable"></tbody>
+    </table>
+
+    <script src="/js/common.js"></script>
+    <script src="js/maintenance.js"></script>
+</body>
+</html>

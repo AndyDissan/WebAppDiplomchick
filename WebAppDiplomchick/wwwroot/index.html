@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Оборудование</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="nav-links">
+            <a href="/index.html" class="active-link">Оборудование</a>
+            <a href="/calendar.html">Календарь</a>
+            <a href="/maintenance.html">Обслуживание</a>
+            <a href="/spareparts.html">Запчасти</a>
+            <a href="/eventlogs.html" class="admin-link">Журнал</a>
+            <a href="/admin.html" class="admin-link">Админ</a>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <span class="theme-icon-sun">☀</span>
+                <span class="theme-icon-moon">☾</span>
+            </button>
+            <button onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <div id="equipmentCreateBlock">
+        <h3>Добавить оборудование</h3>
+
+        <input id="name" placeholder="Название" />
+        <input id="serial" placeholder="Серийный номер" />
+
+        <select id="department"></select>
+        <select id="supplier"></select>
+
+        <button onclick="createEquipment()">Создать</button>
+        <div id="message"></div>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3 id="total">0</h3>
+            <p>Всего оборудования</p>
+        </div>
+
+        <div class="card green">
+            <h3 id="active">0</h3>
+            <p>Активно</p>
+        </div>
+
+        <div class="card orange">
+            <h3 id="warning">0</h3>
+            <p>Предупреждение</p>
+        </div>
+
+        <div class="card red">
+            <h3 id="critical">0</h3>
+            <p>Критично</p>
+        </div>
+
+        <div class="card">
+            <h3 id="overdueMaint">0</h3>
+            <p>Просрочено ТО</p>
+        </div>
+
+        <div class="card">
+            <h3 id="lowStock">0</h3>
+            <p>Низкий остаток</p>
+        </div>
+
+    </div>
+
+    <h2>Список оборудования</h2>
+
+    <button onclick="load()">Обновить</button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Серийный номер</th>
+                <th>Отделение</th>
+                <th>Поставщик</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+
+        <tbody id="table"></tbody>
+    </table>
+
+    <script src="/js/common.js"></script>
+    <script src="js/equipment.js"></script>
+
+</body>
+</html>
